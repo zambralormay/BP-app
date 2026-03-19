@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en"
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=width-device-width initial scale-0">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#8d448d">
+    <link rel="stylesheet" href="http://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+
+<style>
+    button{
+        margin-top: 15px;
+        background-color: red;
+        color:aliceblue ;
+    }
+</style>
+
+</head> 
+<body>
+    <input type="text" id="PatientName" placeholder="Enter Patient name">
+    <input type="text" id="DoctorName" placeholder="Enter Doctor name">
+    <input type="text" id="SugarLevel" placeholder="Enter Sugar Level">
+    <button onclick="levelSugar()">Submit</button>
+    <p id="result"></p>
+<script>
+    function levelSugar(){
+        const PatientName = document.getElementById("PatientName").value
+        const DoctorName = document.getElementById("DoctorName").value
+        const SugarLevel = document.getElementById("SugarLevel").value
+        let sugar;
+        if(SugarLevel >= 5){
+            sugar="Diabetic";
+        }else{
+            sugar="Normal";
+        }
+        document.getElementById("result").innerText = "patient:" + PatientName + "\nDoctor:" + DoctorName + "\nSugar level:" + SugarLevel + "\nstatus:" +sugar;
+    }
+</script>
+<script>
+if('serviceWorker' in navigator){
+    navigator.serviceWorker.register('service-worker.js')
+    .then(function(){
+        console.log("Servicw Worker Registered");
+    });
+}
+</script>
+</body>
+</html>
